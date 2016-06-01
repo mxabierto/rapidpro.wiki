@@ -7,7 +7,8 @@ cd ..
 docker build -t rapidpro .
 docker run --name postgres-rp -e TEMBAPASSWD=supersecret -d postgres-rp
 docker run --name redis-rp -p 6379:6379 -d redis
-docker run --link postgres-rp:postgres --link redis-rp:redis\
+docker run --link postgres-rp:postgres --link redis-rp:redis \
+ -e DEBUG=False \
  -e EMAIL_HOST_USER=rapidpro@email.com \ 
  -e EMAIL_HOST_PASSWORD=supersecret \
  -e DEFAULT_LANGUAGE=es \
