@@ -13,6 +13,8 @@ docker run --link postgres-rp:postgres --link redis-rp:redis \
  -e EMAIL_HOST_USER=rapidpro@email.com \ 
  -e EMAIL_HOST_PASSWORD=supersecret \
  -e DEFAULT_LANGUAGE=es \
+ -e SEND_WEBHOOKS=True \
+ -e SECRET_KEY=supersecret \
  -e SEND_MESSAGES=True -p 8000:8000 -d rapidpro
 ```
 
