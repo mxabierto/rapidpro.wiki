@@ -15,7 +15,7 @@ docker run --link postgres-rp:postgres --link redis-rp:redis \
  -e DEFAULT_LANGUAGE=es \
  -e SEND_WEBHOOKS=True \
  -e SECRET_KEY=supersecret \
- -e SEND_MESSAGES=True -p 8000:8000 -d rapidpro
+ -e SEND_MESSAGES=True -p 8000:8000 -p 5555:5555 -d rapidpro
 ```
 
 In your browser: 
