@@ -44,7 +44,7 @@ docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:re
 ```
 **Start celery_handler**
 ```
-docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
+docker run  --name rp_celery_handler --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
     -e DEBUG=False \
     -e EMAIL_HOST_USER=rapidpro@email.com \
@@ -59,7 +59,7 @@ docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:re
 ```
 **Start celery_flow**
 ```
-docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
+docker run  --name rp_celery_flow --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
     -e DEBUG=False \
     -e EMAIL_HOST_USER=rapidpro@email.com \
@@ -74,7 +74,7 @@ docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:re
 ```
 **Start celery_msgs**
 ```
-docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
+docker run  --name rp_celery_msgs --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
     -e DEBUG=False \
     -e EMAIL_HOST_USER=rapidpro@email.com \
