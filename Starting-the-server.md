@@ -1,17 +1,17 @@
 # How to start:
 
-** Start postgres **
+**Start postgres**
 ```
 cd docker_postgres 
 docker build -t postgres-rp .
 docker run --name postgres-rp -e TEMBAPASSWD=supersecret -d postgres-rp
 ```
 
-** Start redis **
+**Start redis**
 ```
 docker run --name redis-rp -p 6379:6379 -d redis
 ```
-** Start rapidpro **
+**Start rapidpro**
 
 ```
 cd ..
@@ -27,7 +27,7 @@ docker run --link postgres-rp:postgres --link redis-rp:redis \
     -e CONTAINER_INIT=start_rapidpro.sh \
     -e SEND_MESSAGES=True -p 8000:8000 -d rapidpro
 ```
-** Start celery_beat **
+**Start celery_beat**
 ```
 docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
@@ -42,7 +42,7 @@ docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:re
     -e CELERY_WORKERS=8\
     -e SEND_MESSAGES=True -p 5555:5555 -d rapidpro
 ```
-** Start celery_handler **
+**Start celery_handler**
 ```
 docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
@@ -57,7 +57,7 @@ docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:re
     -e CELERY_WORKERS=8\
     -e SEND_MESSAGES=True -d rapidpro
 ```
-** Start celery_flow **
+**Start celery_flow**
 ```
 docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
@@ -72,7 +72,7 @@ docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:re
     -e CELERY_WORKERS=6\
     -e SEND_MESSAGES=True -d rapidpro
 ```
-** Start celery_msgs **
+**Start celery_msgs**
 ```
 docker run  --name rp_celery_beat --link postgres-rp:postgres --link redis-rp:redis \
     -e SEND_MAIL=True \
